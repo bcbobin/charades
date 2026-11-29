@@ -44,6 +44,9 @@ for (const cat of CATEGORIES) for (const m of MODES)
 // Words added from player suggestions: { "Exact word": "name to credit" }, on the holiday's
 // THEME.credits or EVERYDAY.credits.
 const CREDITS = { ...(window.EVERYDAY.credits || {}), ...(T.credits || {}) };
+// Song artists: EVERYDAY.artists, with THEME.artists overriding a title on one holiday.
+const ARTISTS = { ...(window.EVERYDAY.artists || {}), ...(T.artists || {}) };
+const artistOf = (cat, word) => cat.id === "songs" ? ARTISTS[word] || "" : "";
 const hasWord = (cat, word) => {
   const p = cat.pools[state.mode];
   return p.themed.includes(word) || p.everyday.includes(word);
@@ -136,6 +139,7 @@ document.body.insertAdjacentHTML("afterbegin", `
     <div>
       <div class="cat-big" id="actCat"></div>
       <div class="word-big" id="actWord"></div>
+      <div class="artist-big" id="actArtist"></div>
       <div class="credit-big" id="actCredit"></div>
       <div class="hint" id="actHint"></div>
     </div>
@@ -270,6 +274,12 @@ function showHand() {
     b.innerHTML = `<span class="cat"></span><span class="word"></span>`;
     b.querySelector(".cat").textContent = cat.label;
     b.querySelector(".word").textContent = word;
+    if (artistOf(cat, word)) {
+      const by = document.createElement("span");
+      by.className = "artist";
+      by.textContent = "🎤 " + artistOf(cat, word);
+      b.querySelector(".word").after(by);
+    }
     if (CREDITS[word]) {
       const by = document.createElement("span");
       by.className = "credit";
@@ -314,6 +324,7 @@ function openAct(cat, word) {
   $("actCat").textContent = cat.label;
   $("actCat").style.color = cat.color;
   $("actWord").textContent = word;
+  $("actArtist").textContent = artistOf(cat, word) ? "by " + artistOf(cat, word) : "";
   $("actCredit").textContent = CREDITS[word] ? "💡 Suggested by " + CREDITS[word] : "";
   $("actHint").textContent = "Read it, hide the phone, then tap start!";
   act.classList.remove("over");
