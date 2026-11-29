@@ -100,6 +100,7 @@ h1 {
 .opt:active { transform: translateY(3px) scale(.98); }
 .opt .cat { font-size: 12px; font-weight: 900; letter-spacing: .6px; text-transform: uppercase; color: var(--c); }
 .opt .word { font-size: 24px; font-weight: 900; line-height: 1.15; overflow-wrap: anywhere; }
+.opt .artist { margin-top: -2px; font-size: 14px; font-weight: 800; color: var(--muted); }
 .opt { position: relative; }
 .opt:has(.credit) { padding-bottom: 26px; }
 .opt .credit {
@@ -136,6 +137,8 @@ h1 {
   text-align: center; font-weight: 900; font-size: clamp(32px, 10vw, 48px); line-height: 1.1;
   margin: 6px 0; overflow-wrap: anywhere;
 }
+.act .artist-big { text-align: center; color: var(--muted); font-weight: 800; font-size: 18px; margin: -2px 0 6px; }
+.act .artist-big:empty { display: none; }
 .act .credit-big { text-align: center; color: var(--muted); font-weight: 800; font-size: 13px; min-height: 1em; }
 .timer { position: relative; width: min(62vw, 250px); aspect-ratio: 1; margin: 0 auto; }
 .timer svg { width: 100%; height: 100%; transform: rotate(-90deg); }

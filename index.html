@@ -295,6 +295,17 @@ HOLIDAYS.forEach((h, i) => {
   a.querySelector(".when").textContent = when;
   grid.appendChild(a);
 });
+// A single long word in a wide font ("Thanksgiving" in Rye) can be wider than a half-width
+// card and gets clipped, so shrink any name that overflows until it fits.
+const fitNames = () => grid.querySelectorAll(".name").forEach(n => {
+  n.style.fontSize = "";
+  for (let i = 0; i < 4 && n.scrollWidth > n.clientWidth; i++)
+    n.style.fontSize = Math.floor(parseFloat(getComputedStyle(n).fontSize) * n.clientWidth / n.scrollWidth) + "px";
+});
+fitNames();
+document.fonts.ready.then(fitNames);
+document.fonts.addEventListener("loadingdone", fitNames);
+addEventListener("resize", fitNames);
 </script>
 </body>
 </html>
